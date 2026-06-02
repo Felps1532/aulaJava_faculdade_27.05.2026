@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+// padrão de projeto GOF Factory
 public class ConnectionFactory {
     private static Connection conn = null;
 
@@ -22,7 +23,7 @@ public class ConnectionFactory {
                 System.out.println("Banco de dados conectado!");
                 return conn;
             } catch (SQLException ex) {
-                System.out.println("Erro ao conectar no banco de dados: " + ex.getMessage());
+                System.out.println("Erro ao conectar no banco de dados: " + database + "\n" + ex.getMessage());
                 return null;
             }
         }

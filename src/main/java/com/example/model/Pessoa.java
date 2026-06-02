@@ -42,4 +42,13 @@ public class Pessoa {
     public void setId(int id) {
         this.id = id;
     }
+
+    @Override
+    public String toString() {
+        return "Pessoa\n"
+                + "ID: " + id + "\n"
+                + "Nome: " + nome + "\n"
+                + "E-mail: " + email;
+    }
+
 }
