@@ -52,4 +52,19 @@ public class PessoaDAO {
 
         return pessoas;
     }
+
+    public void update(Pessoa pessoa) {
+        String sql = "UPDATE pessoas SET nome = ?, email = ? WHERE id = ?";
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setInt(0, pessoa.getId());
+            stmt.setString(1, pessoa.getNome());
+            stmt.setString(2, pessoa.getEmail());
+            stmt.executeUpdate();
+            stmt.close();
+            JOptionPane.showMessageDialog(null, "Pessoa cadastrada com sucesso!");
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Erro SQL no update()" + e.getMessage());
+        }
+    }
 }
